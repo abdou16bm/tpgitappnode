@@ -1,0 +1,121 @@
+
+/* General page style */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    padding: 40px;
+    color: #2c3e50;
+}
+
+/* Page title */
+h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 30px;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Table style */
+#tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Table header */
+#tableau thead {
+    background: #2563eb;
+    color: white;
+}
+
+#tableau th {
+    padding: 18px 15px;
+    font-size: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Table cells */
+#tableau td {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+/* Alternate row colors */
+#tableau tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#tableau tbody tr:hover {
+    background: #eff6ff;
+}
+
+/* Input fields */
+#tableau input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    transition: 0.3s;
+}
+
+#tableau input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* Add button */
+button {
+    display: block;
+    margin: 25px auto;
+    padding: 13px 35px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    #tableau {
+        font-size: 12px;
+    }
+
+    #tableau th,
+    #tableau td {
+        padding: 8px 5px;
+    }
+
+    #tableau input {
+        padding: 7px;
+        font-size: 12px;
+    }
+}
