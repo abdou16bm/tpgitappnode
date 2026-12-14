@@ -6,7 +6,17 @@ const fs = require('fs');
 router.get('/',(req,res)=>{
     res.render('index');
 });
+router.get('/clientadd',(req,res)=>{
+    res.render('./client/clientadd');
+});
 
+router.get('/clientedit',(req,res)=>{
+    res.render('./client/clientedit');
+});
+
+router.get('/clientlist',(req,res)=>{
+    res.render('./client/clientlist');
+});
 
 router.get('/employees/list', (req, res) => {
     res.render('employees/list', {
