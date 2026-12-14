@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sortie</title>
+</head>
+<body>
+
+    <h1>Sortie</h1>
+
+    <table border="1" id="tableau">
+        <thead>
+            <tr>
+                <th>Fournisseurs</th>
+                <th>Produits</th>
+                <th>Date d'entrée</th>
+                <th>Les quantités</th>
+            </tr>
+        </thead>
+
+        <tbody id="corpsTableau">
+        </tbody>
+    </table>
+
+    <br>
+
+    <button onclick="ajouterLigne()">Ajouter</button>
+
+    <script>
+        function ajouterLigne() {
+            let tableau = document.getElementById("corpsTableau");
+
+            let ligne = tableau.insertRow();
+
+            for (let i = 0; i < 4; i++) {
+                let cellule = ligne.insertCell();
+                let input = document.createElement("input");
+
+                if (i === 2) {
+                    input.type = "date";
+                } else {
+                    input.type = "text";
+                }
+
+                cellule.appendChild(input);
+            }
+        }
+    </script>
+
+</body>
+</html>
