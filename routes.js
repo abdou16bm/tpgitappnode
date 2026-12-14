@@ -13,4 +13,9 @@ router.get('/clientlist',(req,res)=>{
     res.render('./client/clientlist');
 });
 
+router.get('/achat/sortie/',(req,res)=>{
+    res.render('achat/sortie')
+});
+
+
 module.exports = router;
