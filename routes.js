@@ -36,12 +36,11 @@ router.get('/clientlist',(req,res)=>{
     res.render('./client/clientlist');
 });
 
-<<<<<<< HEAD
+
 router.get('/achat/sortie/',(req,res)=>{
     res.render('achat/sortie')
 });
 
-=======
 router.get('/employees/list', (req, res) => {
     res.render('employees/list', {
         employees: employees
@@ -165,6 +164,6 @@ router.post('/vacations/edit/:id', (req, res) => {
     saveVacations(vacations);
     res.redirect('/vacations');
 });
->>>>>>> 9464bf48de578233501a25bf5f2b6c2395255251
+
 
 module.exports = router;
