@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fournisseurs</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 0.6rem; text-align: left; }
+    th { background: #f4f4f4; }
+    pre { background: #f8f8f8; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Liste des Fournisseurs (<%= fournisseurs.length %>)</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Telephone</th>
+        <th>Ville</th>
+        <th>Actif</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% fournisseurs.forEach((f) => { %>
+        <tr>
+          <td><%= f.id %></td>
+          <td><%= f.nom %></td>
+          <td><%= f.contact %></td>
+          <td><%= f.email %></td>
+          <td><%= f.telephone %></td>
+          <td><%= f.ville %></td>
+          <td><%= f.actif ? "Oui" : "Non" %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <h2>Exemple JSON</h2>
+  <pre><%= JSON.stringify(fournisseurs, null, 2) %></pre>
+</body>
+</html>
