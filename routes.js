@@ -7,4 +7,9 @@ router.get('/',(req,res)=>{
 });
 
 
+router.get('/achat/sortie/',(req,res)=>{
+    res.render('achat/sortie')
+});
+
+
 module.exports = router;
