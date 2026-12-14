@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Employee</h2>
+
+    <form action="/employees/insert" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Salary:</label>
+        <input type="number" name="salary" min="0" required>
+
+        <label>Poste:</label>
+        <input type="text" name="poste" required>
+
+        <label>Departement:</label>
+        <input type="text" name="departement" required>
+
+        <button type="submit">Add Employee</button>
+
+    </form>
+
+    <a href="/employees/list">Back to Employees List</a>
+
+</div>
+
+</body>
+</html>
