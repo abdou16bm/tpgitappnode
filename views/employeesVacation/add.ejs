@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Vacation</title>
+</head>
+<body>
+
+    <h1>Add New Vacation</h1>
+
+    <form action="/vacations/add" method="POST">
+
+        <label>Employee:</label>
+
+        <select name="employeeId" required>
+
+            <% employees.forEach(e => { %>
+
+                <option value="<%= e.id %>">
+                    <%= e.name %> - <%= e.poste %> - <%= e.departement %>
+                </option>
+
+            <% }) %>
+
+        </select>
+
+        <br><br>
+
+        <label>Start Date:</label>
+
+        <input type="date" name="startDate" required>
+
+        <br><br>
+
+        <label>End Date:</label>
+
+        <input type="date" name="endDate" required>
+
+        <br><br>
+
+        <label>Reason:</label>
+
+        <input type="text" name="reason" required>
+
+        <br><br>
+
+        <button type="submit">Save Vacation</button>
+
+    </form>
+
+    <br>
+
+    <a href="/vacations">Back to List</a>
+
+</body>
+</html>

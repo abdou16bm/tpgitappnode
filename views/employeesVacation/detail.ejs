@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vacation Details</title>
+</head>
+<body>
+
+    <h1>Vacation Details</h1>
+
+    <h2>Employee Information</h2>
+
+    <p>
+        <strong>Name:</strong>
+        <%= employee ? employee.name : 'Unknown' %>
+    </p>
+
+    <p>
+        <strong>Salary:</strong>
+        <%= employee ? employee.salary : '' %>
+    </p>
+
+    <p>
+        <strong>Poste:</strong>
+        <%= employee ? employee.poste : '' %>
+    </p>
+
+    <p>
+        <strong>Departement:</strong>
+        <%= employee ? employee.departement : '' %>
+    </p>
+
+    <hr>
+
+    <h2>Vacation Information</h2>
+
+    <p>
+        <strong>Start Date:</strong>
+        <%= vacation.startDate %>
+    </p>
+
+    <p>
+        <strong>End Date:</strong>
+        <%= vacation.endDate %>
+    </p>
+
+    <p>
+        <strong>Reason:</strong>
+        <%= vacation.reason %>
+    </p>
+
+    <br>
+
+    <a href="/vacations/edit/<%= vacation.id %>">
+        Edit Vacation
+    </a>
+
+    <br><br>
+
+    <a href="/vacations">Back to List</a>
+
+</body>
+</html>
