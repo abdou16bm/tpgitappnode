@@ -22,8 +22,7 @@ function saveVacations(data) {
 
 // HOME
 router.get('/', (req, res) => {
-    //res.render('index');
-    res.render('./client/clientadd');
+    res.render('index');
 });
 router.get('/clientadd',(req,res)=>{
     res.render('./client/clientadd');
