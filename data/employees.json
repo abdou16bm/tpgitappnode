@@ -40,5 +40,12 @@
     "salary": 60000,
     "poste": "Project Manager",
     "departement": "Management"
+  },
+  {
+    "id": 7,
+    "name": "Abdennour",
+    "salary": 80000,
+    "poste": "DB Admin",
+    "departement": "IT"
   }
 ]
