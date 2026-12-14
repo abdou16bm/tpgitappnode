@@ -1,0 +1,45 @@
+
+[
+    {
+        "id": 1,
+        "employeeId": 1,
+        "startDate": "2026-12-20",
+        "endDate": "2026-12-25",
+        "reason": "Annual Leave"
+    },
+    {
+        "id": 2,
+        "employeeId": 2,
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-27",
+        "reason": "Family Vacation"
+    },
+    {
+        "id": 3,
+        "employeeId": 3,
+        "startDate": "2027-01-05",
+        "endDate": "2027-01-12",
+        "reason": "Personal Reasons"
+    },
+    {
+        "id": 4,
+        "employeeId": 4,
+        "startDate": "2027-01-10",
+        "endDate": "2027-01-15",
+        "reason": "Medical Leave"
+    },
+    {
+        "id": 5,
+        "employeeId": 5,
+        "startDate": "2027-02-01",
+        "endDate": "2027-02-07",
+        "reason": "Annual Leave"
+    },
+    {
+        "id": 6,
+        "employeeId": 6,
+        "startDate": "2027-02-15",
+        "endDate": "2027-02-20",
+        "reason": "Family Reasons"
+    }
+]
