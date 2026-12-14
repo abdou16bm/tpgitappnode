@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Ahmed Benali",
+    "salary": 45000,
+    "poste": "Software Developer",
+    "departement": "IT"
+  },
+  {
+    "id": 2,
+    "name": "Sara Mansouri",
+    "salary": 52000,
+    "poste": "HR Manager",
+    "departement": "Human Resources"
+  },
+  {
+    "id": 3,
+    "name": "Karim Haddad",
+    "salary": 38000,
+    "poste": "Accountant",
+    "departement": "Finance"
+  },
+  {
+    "id": 4,
+    "name": "Lina Boudiaf",
+    "salary": 48000,
+    "poste": "UI/UX Designer",
+    "departement": "IT"
+  },
+  {
+    "id": 5,
+    "name": "Yacine Amrani",
+    "salary": 42000,
+    "poste": "Marketing Specialist",
+    "departement": "Marketing"
+  },
+  {
+    "id": 6,
+    "name": "Nadia Kaci",
+    "salary": 60000,
+    "poste": "Project Manager",
+    "departement": "Management"
+  }
+]

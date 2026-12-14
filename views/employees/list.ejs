@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tr:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employees List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Salary</th>
+                <th>Poste</th>
+                <th>Departement</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% employees.forEach(function(employee) { %>
+                <tr>
+                    <td><%= employee.id %></td>
+                    <td><%= employee.name %></td>
+                    <td><%= employee.salary %> DA</td>
+                    <td><%= employee.poste %></td>
+                    <td><%= employee.departement %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <h3>Total employees: <%= employees.length %></h3>
+
+</body>
+</html>
