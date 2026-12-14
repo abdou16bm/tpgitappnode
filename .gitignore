@@ -1,0 +1,34 @@
+# IDE / outils
+.idea/
+.vscode/
+.claude/
+
+# Dépendances
+node_modules/
+
+# Secrets / config (le .env réel n'est jamais versionné ; seul .env.example l'est)
+*.env
+!.env.example
+/src/config/
+
+# Fichiers envoyés par les utilisateurs et temporaires
+/src/temp/
+/src/uploads/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Fichiers lourds
+*.psd
+*.ai
+*.rar
+*.exe
+*.mp4
+
+package-lock.json
