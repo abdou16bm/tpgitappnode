@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees Vacations</title>
+</head>
+<body>
+
+    <h1>Employees Vacations List</h1>
+
+    <a href="/vacations/add">
+        <button>Add Vacation</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Poste</th>
+                <th>Departement</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <% vacations.forEach(v => { %>
+
+                <% const employee = employees.find(e => e.id === v.employeeId); %>
+
+                <tr>
+
+                    <td>
+                        <%= employee ? employee.name : 'Unknown' %>
+                    </td>
+
+                    <td>
+                        <%= employee ? employee.poste : '' %>
+                    </td>
+
+                    <td>
+                        <%= employee ? employee.departement : '' %>
+                    </td>
+
+                    <td>
+                        <%= v.startDate %>
+                    </td>
+
+                    <td>
+                        <%= v.endDate %>
+                    </td>
+
+                    <td>
+                        <%= v.reason %>
+                    </td>
+
+                    <td>
+                        <a href="/vacations/detail/<%= v.id %>">
+                            Details
+                        </a>
+
+                        |
+
+                        <a href="/vacations/edit/<%= v.id %>">
+                            Edit
+                        </a>
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+            <% if (vacations.length === 0) { %>
+                <tr>
+                    <td colspan="7">No vacations found.</td>
+                </tr>
+            <% } %>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

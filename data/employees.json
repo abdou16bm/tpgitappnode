@@ -1,51 +1,45 @@
+
 [
-  {
-    "id": 1,
-    "name": "Ahmed Benali",
-    "salary": 45000,
-    "poste": "Software Developer",
-    "departement": "IT"
-  },
-  {
-    "id": 2,
-    "name": "Sara Mansouri",
-    "salary": 52000,
-    "poste": "HR Manager",
-    "departement": "Human Resources"
-  },
-  {
-    "id": 3,
-    "name": "Karim Haddad",
-    "salary": 38000,
-    "poste": "Accountant",
-    "departement": "Finance"
-  },
-  {
-    "id": 4,
-    "name": "Lina Boudiaf",
-    "salary": 48000,
-    "poste": "UI/UX Designer",
-    "departement": "IT"
-  },
-  {
-    "id": 5,
-    "name": "Yacine Amrani",
-    "salary": 42000,
-    "poste": "Marketing Specialist",
-    "departement": "Marketing"
-  },
-  {
-    "id": 6,
-    "name": "Nadia Kaci",
-    "salary": 60000,
-    "poste": "Project Manager",
-    "departement": "Management"
-  },
-  {
-    "id": 7,
-    "name": "Abdennour",
-    "salary": 80000,
-    "poste": "DB Admin",
-    "departement": "IT"
-  }
+    {
+        "id": 1,
+        "name": "Ahmed Benali",
+        "salary": "10000 DA",
+        "poste": "Developer",
+        "departement": "IT"
+    },
+    {
+        "id": 2,
+        "name": "Sara Kaci",
+        "salary": "12000 DA",
+        "poste": "HR Manager",
+        "departement": "Human Resources"
+    },
+    {
+        "id": 3,
+        "name": "Mohamed Amrani",
+        "salary": "15000 DA",
+        "poste": "Accountant",
+        "departement": "Finance"
+    },
+    {
+        "id": 4,
+        "name": "Lina Haddad",
+        "salary": "11000 DA",
+        "poste": "Designer",
+        "departement": "Marketing"
+    },
+    {
+        "id": 5,
+        "name": "Yacine Mansouri",
+        "salary": "13000 DA",
+        "poste": "Technician",
+        "departement": "Maintenance"
+    },
+    {
+        "id": 6,
+        "name": "Amira Saidi",
+        "salary": "14000 DA",
+        "poste": "Project Manager",
+        "departement": "IT"
+    }
 ]
