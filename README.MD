@@ -5,4 +5,4 @@ npm install
 npm run dev
 
 ### Job trigger time:
-echo Job successfully done on %DATE% %TIME% >> "D:\log\log.txt"
+echo Job successfully done on %DATE% %TIME% >> "D:\log\logjob4.txt"
