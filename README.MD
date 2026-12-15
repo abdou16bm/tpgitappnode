@@ -8,4 +8,15 @@ npm run dev
 echo Job successfully done on %DATE% %TIME% >> "D:\log\logjob6_v2.txt"
 
 ### Add Gitleaks job : to find secret
- 1. add Getleaks docker image
+ 1. run Getleaks docker image
+
+### Add OSV-Scanner
+ 1. create package-lock.json:
+ ```bash
+npm install --package-lock-only
+```
+ 2. run ghcr.io/google/osv-scanner docker image:
+```bash
+docker run --rm -v "%WORKSPACE%:/src" ghcr.io/google/osv-scanner:v2.3.8 scan --recursive --format json --output-file "/src/osv-dependency-report.json"
+      /src || set "OSV_EXIT=%ERRORLEVEL%"
+```
