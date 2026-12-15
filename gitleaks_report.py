@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 # ── Configuration ────────────────────────────────────────────────────────────
 #REPORT_FILE   = os.environ.get("GITLEAKS_REPORT_FILE", "s1-git-leaks.json")
-_raw = os.environ.get("GITLEAKS_REPORT_FILE", "s1-git-leaks.json")
+_raw = os.environ.get("GITLEAKS_REPORT_FILE", "report_gitleaks.json")
 REPORT_FILE = f"./{os.path.basename(_raw)}"
 REPORT_MODE   = os.environ.get("REPORT_MODE", "report")
 PROJECT_NAME  = os.environ.get("CI_PROJECT_NAME", "N/A")
