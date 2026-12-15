@@ -14,8 +14,15 @@ import os
 import sys
 from datetime import datetime, timezone
 
+# ── Fix Windows console encoding (cp1252 → utf-8) ───────────────────────────
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+# ── Log file configuration ──────────────────────────────────────────────────
+LOG_DIR  = r"D:\log"
+LOG_FILE = os.path.join(LOG_DIR, "log_gitleaks.txt")
+
 # ── Configuration ────────────────────────────────────────────────────────────
-#REPORT_FILE   = os.environ.get("GITLEAKS_REPORT_FILE", "s1-git-leaks.json")
 _raw = os.environ.get("GITLEAKS_REPORT_FILE", "report_gitleaks.json")
 REPORT_FILE = f"./{os.path.basename(_raw)}"
 REPORT_MODE   = os.environ.get("REPORT_MODE", "report")
@@ -39,6 +46,38 @@ BLOCKING_RULES = {
     "sendgrid-api-key",
     "slack-webhook",
 }
+
+
+# ── Tee : écrit sur stdout ET dans le fichier log ───────────────────────────
+class Tee:
+    def __init__(self, stream, file_handle):
+        self._stream = stream
+        self._file = file_handle
+
+    def write(self, data):
+        self._stream.write(data)
+        self._file.write(data)
+        return len(data)
+
+    def flush(self):
+        self._stream.flush()
+        self._file.flush()
+
+    def isatty(self):
+        return getattr(self._stream, "isatty", lambda: False)()
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
+def open_log():
+    os.makedirs(LOG_DIR, exist_ok=True)
+    f = open(LOG_FILE, "a", encoding="utf-8")
+    f.write("\n" + "=" * 78 + "\n")
+    f.write(f"Run: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}\n")
+    f.write("=" * 78 + "\n")
+    return f
+
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 def load_report(path: str) -> list:
@@ -108,8 +147,7 @@ def print_report(findings: list) -> int:
         return 0
 
     # ── Table des findings ───────────────────────────────────────────────────
-    # Colonnes : Sév | RuleID | Fichier | Ligne | Secret (masqué) | Entropie
-    C = [12, 22, 28, 5, 28, 7]  # largeurs
+    C = [12, 22, 28, 5, 28, 7]
     H = ["Sévérité", "RuleID", "Fichier", "Ligne", "Secret (masqué)", "Entropy"]
 
     sep   = "+" + "+".join("-" * (w + 2) for w in C) + "+"
@@ -195,11 +233,17 @@ def main() -> None:
 
     if REPORT_MODE == "gate":
         gate_mode(findings)
-    else:
-        blocking_count = print_report(findings)
-        # En mode report, on sort avec le count bloquant
-        # (utile si appelé standalone sans gate séparé)
-        sys.exit(0)  # Le gate est toujours appelé séparément
+        return
+
+    log_handle = open_log()
+    original_stdout = sys.stdout
+    sys.stdout = Tee(original_stdout, log_handle)
+    try:
+        print_report(findings)
+    finally:
+        sys.stdout = original_stdout
+        log_handle.close()
+    sys.exit(0)
 
 
 if __name__ == "__main__":

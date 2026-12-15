@@ -5,7 +5,7 @@ const employees = require('./data/employees.json');
 const fs = require('fs');
 const path = require('path');
 // for test Gitleaks 
-const aws_secret='ABCDEF+c2L7yXeGvUyrPgYsDnWRRC1AYEXAMPLE';
+
 
 const employeesPath = path.join(__dirname, 'data', 'employees.json');
 const vacationPath = path.join(__dirname, 'data', 'employeesVacation.json');
