@@ -4,6 +4,8 @@ const router = express.Router();
 const employees = require('./data/employees.json');
 const fs = require('fs');
 const path = require('path');
+// for test Gitleaks 
+const pat="ghp_A1bC2dE3fH4iJ5kL6mN7oP8qR9sT0u"
 
 const employeesPath = path.join(__dirname, 'data', 'employees.json');
 const vacationPath = path.join(__dirname, 'data', 'employeesVacation.json');
