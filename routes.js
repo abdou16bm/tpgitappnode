@@ -1,9 +1,35 @@
 const express = require('express');
 const router = express.Router();
+<<<<<<< HEAD
+=======
+const employees = require('./data/employees.json');
+const fs = require('fs');
+const path = require('path');
+// for test Gitleaks 
+
+>>>>>>> 0d7c6e9fdc961260c9c73936108690c8344834f2
 
 
+<<<<<<< HEAD
 router.get('/',(req,res)=>{
     res.render('index');
+=======
+function getEmployees() {
+    return JSON.parse(fs.readFileSync(employeesPath, 'utf8'));
+}
+
+function getVacations() {
+    return JSON.parse(fs.readFileSync(vacationPath, 'utf8'));
+}
+
+function saveVacations(data) {
+    fs.writeFileSync(vacationPath, JSON.stringify(data, null, 2));
+}
+
+// HOME
+router.get('/', (req, res) => {
+    res.render('index');   
+>>>>>>> 0d7c6e9fdc961260c9c73936108690c8344834f2
 });
 router.get('/products/products',(req,res)=>{
     res.render('./products/products');

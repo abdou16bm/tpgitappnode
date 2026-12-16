@@ -1,0 +1,68 @@
+Started by user ELHALMI HAMZA
+Running as SYSTEM
+Building in workspace C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/abdou16bm/tpgitappnode.git # timeout=10
+Fetching upstream changes from https://github.com/abdou16bm/tpgitappnode.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.54.0.windows.1'
+ > git.exe fetch --tags --force --progress -- https://github.com/abdou16bm/tpgitappnode.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision e8804b1d091be15e67be34901c70a229f1c18f37 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f e8804b1d091be15e67be34901c70a229f1c18f37 # timeout=10
+Commit message: "update 03:: gitleaks.py"
+ > git.exe rev-list --no-walk e8804b1d091be15e67be34901c70a229f1c18f37 # timeout=10
+[job5_gitapppublic_trigger_time_check_1_clone] $ cmd /c call C:\Windows\TEMP\jenkins965129895056287267.bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>docker run --rm -v "C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone:/repo" -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo ghcr.io/gitleaks/gitleaks:latest detect --source=/repo --no-git --report-path=/repo/report_gitleaks.json --report-format=json --exit-code 1 
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+8:41PM INF scanned ~52975 bytes (52.97 KB) in 142ms
+8:41PM INF no leaks found
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>set PYTHONIOENCODING=utf-8 
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>set PYTHONUTF8=1 
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>set CI_PROJECT_NAME=TPGITAPPNODE 
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>python .\gitleaks_report.py 
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║              S1 — GITLEAKS SECRET DETECTION REPORT                     ║
+╠══════════════════════════════════════════════════════════════════════════╣
+║  Projet   : TPGITAPPNODE                                                ║
+║  Ref      :                                                             ║
+║  Commit   : N/A                                                         ║
+║  Généré   : 2026-12-15 20:41 UTC                                        ║
+║  Rapport  : ./report_gitleaks.json                                      ║
+╠══════════════════════════════════════════════════════════════════════════╣
+║  Total findings   : 0                                                   ║
+║  ⛔ Bloquants     : 0                                                   ║
+║  ⚠  Avertissements: 0                                                   ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+  ✔ Aucun secret détecté dans le workspace.
+
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>REM ----- 1. create package-lock.json file 
+
+C:\ProgramData\Jenkins\.jenkins\workspace\job5_gitapppublic_trigger_time_check_1_clone>npm install --package-lock-only 
+
+up to date, audited 67 packages in 4s
+
+31 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Triggering a new build of job6_gitapppublic_trigger_time_check_2_log
+Finished: SUCCESS
