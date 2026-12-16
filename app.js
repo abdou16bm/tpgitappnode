@@ -1,6 +1,7 @@
 
 const express = require('express');
 const path = require('path');
+const port = 4000;
 
 const app = express();
 
@@ -16,6 +17,6 @@ const router = require('./routes');
 
 app.use('/', router);
 
-app.listen(3000, () => {
-    console.log('http://localhost:3000');
+app.listen(port, () => {
+    console.log('http://localhost:'+port);
 });
