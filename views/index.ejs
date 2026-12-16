@@ -3,43 +3,389 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Studio Hub</title>
+    <style>
+        :root {
+            --bg-cream: #faf6f0;
+            --bg-warm: #f3ece1;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-solid: #ffffff;
+            --ink: #18222f;
+            --muted: #5c6b7c;
+            --border: rgba(24, 34, 47, 0.09);
+            --terracotta: #e05a47;
+            --terracotta-dark: #c44432;
+            --teal: #0f766e;
+            --amber: #d97706;
+            --plum: #7c3aed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(224, 90, 71, 0.14), transparent 38%),
+                radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.14), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(217, 119, 6, 0.12), transparent 45%),
+                var(--bg-cream);
+            color: var(--ink);
+            min-height: 100vh;
+            padding: 40px 20px 64px;
+        }
+
+        .hub {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        /* Top Banner */
+        .banner {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 18px 40px -18px rgba(24, 34, 47, 0.14);
+            margin-bottom: 32px;
+        }
+
+        .banner-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--terracotta);
+            background: rgba(224, 90, 71, 0.1);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .banner h1 {
+            font-size: clamp(1.7rem, 3vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+        }
+
+        .banner p {
+            color: var(--muted);
+            margin-top: 6px;
+            font-size: 0.96rem;
+        }
+
+        .meta-pill {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            text-align: right;
+            box-shadow: 0 6px 18px rgba(24, 34, 47, 0.05);
+        }
+
+        .meta-pill .label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+        }
+
+        .meta-pill .value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--teal);
+            margin-top: 2px;
+        }
+
+        /* Action Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 18px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        .action-btn {
+            width: 100%;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 22px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.22s ease,
+                        border-color 0.22s ease,
+                        background-color 0.22s ease;
+        }
+
+        .action-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            background: var(--accent-color, var(--terracotta));
+            opacity: 0.85;
+            transition: width 0.22s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            background: var(--surface-solid);
+            border-color: rgba(24, 34, 47, 0.16);
+            box-shadow: 0 18px 32px -14px rgba(24, 34, 47, 0.18);
+        }
+
+        .action-btn:hover::before {
+            width: 6px;
+        }
+
+        .action-btn:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .action-btn:focus-visible {
+            outline: 2px solid var(--terracotta);
+            outline-offset: 3px;
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            background: color-mix(in srgb, var(--accent-color, var(--terracotta)) 13%, transparent);
+            color: var(--accent-color, var(--terracotta));
+        }
+
+        .btn-title {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .btn-sub {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .arrow {
+            font-size: 1.1rem;
+            color: var(--muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .action-btn:hover .arrow {
+            transform: translateX(4px);
+            color: var(--accent-color, var(--terracotta));
+        }
+
+        /* Per-item color accents */
+        .tone-teal { --accent-color: #0f766e; }
+        .tone-coral { --accent-color: #e05a47; }
+        .tone-amber { --accent-color: #d97706; }
+        .tone-plum { --accent-color: #7c3aed; }
+        .tone-ocean { --accent-color: #0284c7; }
+
+        @media (max-width: 600px) {
+            .banner {
+                padding: 22px 20px;
+            }
+            .meta-pill {
+                width: 100%;
+                text-align: left;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="hub">
+        <header class="banner">
+            <div>
+                <div class="banner-eyebrow">
+                    <span class="pulse-dot"></span>
+                    <span>Workspace Ready</span>
+                </div>
+                <h1>Home</h1>
+                
+            </div>
+            <div class="meta-pill">
+                
+            </div>
+        </header>
 
-    <h1>Home</h1>
+        <main class="grid" aria-label="Home actions">
+            <a class="card-link" href="/vacations">
+                <button type="button" class="action-btn tone-teal">
+                    <span class="btn-left">
+                        <span class="icon-badge">☀</span>
+                        <span>
+                            <span class="btn-title">Employees Vacations</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
 
-    <a href="/vacations">
-        <button>Employees Vacations</button>
-    </a>
+            <a class="card-link" href="/products/products">
+                <button type="button" class="action-btn tone-coral">
+                    <span class="btn-left">
+                        <span class="icon-badge">◈</span>
+                        <span>
+                            <span class="btn-title">Products</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
 
-     <a href="/products/products">
-        <button>products</button>
-     <a href="/employees/list">
-        <button>Employees list</button>
-    </a>
-    <a href="/employees/add">
-        <button>Employees add</button>
-    </a>
+            <a class="card-link" href="/employees/list">
+                <button type="button" class="action-btn tone-ocean">
+                    <span class="btn-left">
+                        <span class="icon-badge">☰</span>
+                        <span>
+                            <span class="btn-title">Employees List</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
 
-    <a href="/fournisseurs">
-        <button>fornniseeur  add</button>
+            <a class="card-link" href="/employees/add">
+                <button type="button" class="action-btn tone-ocean">
+                    <span class="btn-left">
+                        <span class="icon-badge">+</span>
+                        <span>
+                            <span class="btn-title">Employees Add</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
 
-    <a href="/achat/Sortie">
-        <button>achat add</button>
-    </a>
-    <a href="/fournisseur/">
-        <button>List fornisseur add</button>
-    </a>
+            <a class="card-link" href="/fournisseurs">
+                <button type="button" class="action-btn tone-amber">
+                    <span class="btn-left">
+                        <span class="icon-badge">＋</span>
+                        <span>
+                            <span class="btn-title">Fournisseur Add</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
 
-     <a href="/clientlist">
-        <button>Clients list</button>
-    </a>
-     <a href="/test/">
-        <button>Test</button>
-    </a>
-    <p>
-        this is a new line
-    </p>
+            <a class="card-link" href="/achat/Sortie">
+                <button type="button" class="action-btn tone-amber">
+                    <span class="btn-left">
+                        <span class="icon-badge">↗</span>
+                        <span>
+                            <span class="btn-title">Achat Add</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
+
+            <a class="card-link" href="/fournisseur/">
+                <button type="button" class="action-btn tone-amber">
+                    <span class="btn-left">
+                        <span class="icon-badge">▤</span>
+                        <span>
+                            <span class="btn-title">List Fournisseur Add</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
+
+            <a class="card-link" href="/clientlist">
+                <button type="button" class="action-btn tone-plum">
+                    <span class="btn-left">
+                        <span class="icon-badge">★</span>
+                        <span>
+                            <span class="btn-title">Clients List</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
+
+            <a class="card-link" href="/test/">
+                <button type="button" class="action-btn tone-teal">
+                    <span class="btn-left">
+                        <span class="icon-badge">⚙</span>
+                        <span>
+                            <span class="btn-title">Test</span>
+                            
+                        </span>
+                    </span>
+                    <span class="arrow">→</span>
+                </button>
+            </a>
+        </main>
+    </div>
 </body>
 </html>
